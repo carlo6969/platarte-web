@@ -111,8 +111,7 @@ if ($ok && isset($_GET['guardado'])) {
 }
 
 /* Valores del formulario (con los datos de PlatArte como base) */
-$o = (array) ($cfg['origen'] ?? []) + ['name' => '', 'company' => 'PlatArte', 'email' => 'platartecosmos@gmail.com', 'phone' => '7711365961',
-    'street' => '', 'number' => '', 'district' => '', 'city' => 'Pachuca de Soto', 'state' => 'HG', 'postalCode' => ''];
+$o = (array) ($cfg['origen'] ?? []) + mkp_origen_def();
 $pq = (array) ($cfg['paquete'] ?? []) + ['largo' => 30, 'ancho' => 22, 'alto' => 10, 'peso_base' => 1, 'peso_por_pieza' => 0];
 $car = (array) ($cfg['envia_carriers'] ?? ['estafeta', 'fedex', 'dhl', 'paquetexpress']);
 $env = (string) ($cfg['envia_env'] ?? 'production');

@@ -36,6 +36,11 @@ function mkp_paquete(int $piezas, float $valor): array {
 }
 
 /* Devuelve ['demo'=>bool, 'destino'=>str, 'tarifas'=>[[id, carrier, service, desc, precio, dias]]] */
+/* Origen por defecto de los paquetes (se puede cambiar en pagos/configurar.php). */
+function mkp_origen_def(): array {
+    return ['name' => 'David Alejandro Hernández Granados', 'company' => 'PlatArte', 'email' => 'platartecosmos@gmail.com', 'phone' => '7711365961',
+        'street' => 'Circuito Santa Cecilia', 'number' => '210', 'district' => 'María Isabel', 'city' => 'Pachuquilla', 'state' => 'HG', 'postalCode' => '42180'];
+}
 function mkp_cotizar(string $cp, int $piezas, float $valor, ?string $soloCarrier = null): array {
     $key = (string) mkp_c('envia_api_key', '');
     $info = mkp_cp_info($cp);
@@ -47,7 +52,7 @@ function mkp_cotizar(string $cp, int $piezas, float $valor, ?string $soloCarrier
             ['id' => 'fedex|express', 'carrier' => 'fedex', 'service' => 'express', 'desc' => 'FedEx · Día siguiente', 'precio' => $base + 95, 'dias' => '1 a 2 días hábiles'],
             ['id' => 'dhl|express', 'carrier' => 'dhl', 'service' => 'express', 'desc' => 'DHL · Express', 'precio' => $base + 130, 'dias' => '1 a 2 días hábiles']]];
     }
-    $o = (array) mkp_c('origen', []);
+    $o = array_filter((array) mkp_c('origen', []), fn($x) => $x !== '') + mkp_origen_def();
     $origin = ['name' => (string) ($o['name'] ?? 'PlatArte'), 'company' => (string) ($o['company'] ?? 'PlatArte'), 'email' => (string) ($o['email'] ?? ''),
         'phone' => (string) ($o['phone'] ?? ''), 'street' => (string) ($o['street'] ?? ''), 'number' => (string) ($o['number'] ?? ''),
         'district' => (string) ($o['district'] ?? ''), 'city' => (string) ($o['city'] ?? ''), 'state' => (string) ($o['state'] ?? ''),
