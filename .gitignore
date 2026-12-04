@@ -1,0 +1,7 @@
+*.config.php
+!config.ejemplo.php
+platarte-privado/
+subidas/
+*.log
+*.sqlite
+.DS_Store

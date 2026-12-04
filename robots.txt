@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /panel/
+Disallow: /pagos/
+Sitemap: https://platarte.com/sitemap.xml
